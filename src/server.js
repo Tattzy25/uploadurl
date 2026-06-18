@@ -56,6 +56,7 @@ app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('X-Frame-Options', 'ALLOWALL');
   if (req.method === 'OPTIONS') return res.sendStatus(200);
   next();
 });
@@ -269,3 +270,4 @@ app.post('/', (req, res) => {
 app.listen(process.env.PORT, () => {
   console.log(`listening on ${process.env.PORT}`);
 });
+
